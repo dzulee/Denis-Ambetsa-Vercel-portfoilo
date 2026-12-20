@@ -1,0 +1,20 @@
+During my time coordinating multi-site infrastructure projects at Rain Water Harvesting Kenya, 
+I developed an automated Cost Estimation and Material Forecasting Tool in Excel/Google Sheets to streamline project quotation drafting 
+and material tracking across 30+ field installations.  
+ Here is how I used specific spreadsheet features in that day-to-day workflow:
+ Lookups (XLOOKUP / INDEX-MATCH & VLOOKUP): I maintained a central master price catalog containing raw material unit costs, 
+ regional transport surcharges, and labor rates. In the estimation sheet, field staff selected required materials from a drop-down menu,
+  and I used dynamic lookup functions (XLOOKUP / INDEX-MATCH) to pull real-time unit rates based on material ID and project site location,
+   eliminating manual pricing errors.
+   Logical & Dynamic Functions (SUMIFS, COUNTIFS, IFERROR): To summarize project costs by category (e.g., civil works, plumbing, storage tanks),
+    I used nested SUMIFS and COUNTIFS formulas to aggregate estimated vs. actual expenses across active sites based on dynamic criteria
+     like project phase and geographic region.
+     Pivot Tables & Calculated Fields: To monitor project expenditure across all 30+ sites, I built Pivot Tables linked to the master logs.
+      I used calculated fields within the Pivot Tables to measure cost variance ($\text{Actual} - \text{Estimated}$) and percentage overruns, 
+      allowing us to quickly identify supplier price fluctuations across different regions.
+      Advanced Filters & Slicers: I set up interactive Slicers and Advanced Data Filters on the dashboard view, 
+      enabling site managers to filter live cost data by project status (e.g., Planning, In Progress, Completed), client type, or location with a single click.
+      Charts & Dynamic Visualizations: I created combo charts (bar charts overlaid with trendlines) to track cumulative expenditure against project timelines and budget ceilings.
+      By linking these lookup tables, formulas, pivot summaries, and visual charts into a standardized spreadsheet template, we reduced the time required 
+      to generate client quotations by 25% and identified material usage 
+inefficiencies that helped lower overall project operational costs by 15%. 

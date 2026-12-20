@@ -66,7 +66,7 @@ Personal portfolio and professional services website for **Denis Ambetsa**, a fu
 
 ### Requirements
 
-- Node.js 18 or newer
+- Node.js 20.19 or newer in the 20.x line, or 22.12 or newer
 - npm 9 or newer
 
 ### Installation
