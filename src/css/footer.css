@@ -83,12 +83,31 @@
 .footer-links .navigation-links:hover { color: #ffc107; }
 
 .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
     margin-top: 3rem;
     padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     color: #8f8f8f;
     text-align: center;
     font-size: 0.72rem;
+}
+
+.footer-bottom p {
+    margin-bottom: 0;
+}
+
+.footer-privacy-link {
+    color: #a9a9a9;
+    text-decoration: none;
+}
+
+.footer-privacy-link:hover,
+.footer-privacy-link:focus-visible {
+    color: #00ced1;
+    text-decoration: underline;
 }
 
 .social-icons img {

@@ -4,6 +4,7 @@ import '../css/footer.css';
 import { NavigationLinks } from './NavigationLinks';
 import { SocialIcons } from './SocialMediaIcons';
 import { ContactMap } from './ContactMap';
+import { Link } from 'react-router-dom';
 
 export function Footer() {
     return (
@@ -39,6 +40,7 @@ export function Footer() {
                 <p>
                         &copy; {new Date().getFullYear()} Denis Ambetsa. All Rights Reserved.
                     </p>
+                <Link to="/privacy-policy" className="footer-privacy-link">Privacy Policy</Link>
                 </div>
 
             </div>

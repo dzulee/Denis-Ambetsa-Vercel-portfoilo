@@ -33,6 +33,7 @@ Personal portfolio and professional services website for **Denis Ambetsa**, a fu
 | `/` | Home page with hero, services, projects, and contact sections |
 | `/about` | About, mission, values, and professional background |
 | `/blog` | Published articles and insights |
+| `/privacy-policy` | Privacy, cookies, advertising, and data protection information |
 | `/learn-more/web-creation` | Website design and development services |
 | `/learn-more/it-support` | IT support and infrastructure services |
 | `/learn-more/data-analysis` | Data analysis and business intelligence services |
@@ -51,7 +52,7 @@ Personal portfolio and professional services website for **Denis Ambetsa**, a fu
 │   ├── components/         # Reusable page sections and UI components
 │   ├── controllers/        # External data and blog integrations
 │   ├── css/                # Feature-specific stylesheets
-│   ├── pages/              # Route-level page components
+│   ├── pages/              # Route-level page components, including the privacy policy
 │   ├── ui/                 # Shared UI primitives
 │   ├── App.jsx             # Routing, metadata, and application shell
 │   └── main.jsx            # React entry point
