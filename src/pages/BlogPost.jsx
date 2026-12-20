@@ -92,6 +92,8 @@ const BlogPost = () => {
     setMeta('meta[property="og:url"]', 'content', `${siteUrl}/blog/${slug}`);
     setMeta('meta[name="twitter:title"]', 'content', post.title);
     setMeta('meta[name="twitter:description"]', 'content', description);
+    setMeta('link[rel="canonical"]', 'href', `${siteUrl}/blog/${slug}`, 'link');
+    setMeta('meta[name="robots"]', 'content', 'index, follow');
 
     const articleSchema = {
       '@context': 'https://schema.org',

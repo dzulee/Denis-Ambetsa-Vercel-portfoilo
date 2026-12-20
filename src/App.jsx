@@ -41,27 +41,32 @@ const pageMeta = {
   '/projects': {
     title: 'Projects | Denis Ambetsa Portfolio',
     description: 'Explore selected web development, automation, and data analytics projects by Denis Ambetsa.',
-    indexable: false
+    indexable: false,
+    canonicalPath: '/'
   },
   '/services': {
     title: 'Services | Web Development, Data Analysis & IT Support',
     description: 'Explore web development, data analysis, IT support, and consultancy services by Denis Ambetsa.',
-    indexable: false
+    indexable: false,
+    canonicalPath: '/'
   },
   '/pricing': {
     title: 'Pricing | Digital Services by Denis Ambetsa',
     description: 'View practical pricing options for websites, dashboards, IT support, and digital consultancy.',
-    indexable: false
+    indexable: false,
+    canonicalPath: '/'
   },
   '/why-us': {
     title: 'Why Choose Ambetsa Tech | Denis Ambetsa',
     description: 'Discover the strategy, clarity, and measurable results behind Ambetsa Tech solutions.',
-    indexable: false
+    indexable: false,
+    canonicalPath: '/'
   },
   '/contact': {
     title: 'Contact Denis Ambetsa | Ambetsa Tech',
     description: 'Start a conversation with Denis Ambetsa about web development, analytics, IT support, or consultancy.',
-    indexable: false
+    indexable: false,
+    canonicalPath: '/'
   },
   '/learn-more/web-creation': {
     title: 'Website Design & Development Services | Denis Ambetsa',
@@ -94,7 +99,15 @@ function SeoMeta() {
 
   useEffect(() => {
     const pathname = location.pathname;
-    const meta = pageMeta[pathname] || pageMeta['/'];
+    const isBlogPost = pathname.startsWith('/blog/');
+    const meta = pageMeta[pathname] || (isBlogPost ? {
+      title: 'Blog Article | AmbetsaTech',
+      description: 'Read practical insights on web development, data analysis, and business growth from AmbetsaTech.'
+    } : {
+      title: 'Page Not Found | AmbetsaTech',
+      description: 'The page you requested could not be found on AmbetsaTech.',
+      indexable: false
+    });
     const siteUrl = 'https://ambetsatech.vercel.app';
 
     document.title = meta.title;
@@ -110,8 +123,8 @@ function SeoMeta() {
     descriptionMeta.setAttribute('content', meta.description);
 
     const canonical = document.querySelector('link[rel="canonical"]');
-    const isSectionAlias = meta.indexable === false;
-    const url = isSectionAlias ? siteUrl : `${siteUrl}${pathname === '/' ? '' : pathname}`;
+    const canonicalPath = meta.canonicalPath || pathname;
+    const url = `${siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
     if (canonical) {
       canonical.setAttribute('href', url);
     }
@@ -121,7 +134,7 @@ function SeoMeta() {
       robotsMeta.setAttribute('name', 'robots');
       document.head.appendChild(robotsMeta);
     }
-    robotsMeta.setAttribute('content', isSectionAlias ? 'noindex, follow' : 'index, follow');
+    robotsMeta.setAttribute('content', meta.indexable === false ? 'noindex, follow' : 'index, follow');
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
@@ -155,8 +168,8 @@ function JsonLdSchema() {
       image: `${siteUrl}/Ambetsa.jpeg`,
       url: siteUrl,
       description: 'AmbetsaTech provides web development, business intelligence, IT support, and consultancy services for modern businesses.',
-      email: 'dennisambesa63@gmail.com',
-      telephone: '+254769579340',
+      email: 'dennisambetsa63@gmail.com',
+      telephone: '+254799964580',
       areaServed: 'Kenya',
       priceRange: '$$',
       founder: {

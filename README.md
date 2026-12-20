@@ -99,12 +99,12 @@ Vite will print the local URL, normally `http://localhost:5173`.
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server |
-| `npm run build` | Create the production bundle in `dist/` |
+| `npm run build` | Create the production bundle and prerender route HTML in `dist/` |
 | `npm run preview` | Preview the production bundle locally |
 | `npm run lint` | Run ESLint across the project |
 | `npm run prerender` | Optionally prerender routes with Playwright locally |
 
-The Vercel build runs Vite only. This keeps deployment independent of the system libraries required by headless Chromium. To generate route-specific HTML locally, run `npm run build` followed by `npm run prerender`.
+The production build prerenders each public route with Playwright so visitors and crawlers receive route-specific HTML and metadata without waiting for client-side JavaScript. The build installs Playwright Chromium automatically; if you need to rerun prerendering after a build, use `npm run prerender`.
 
 ## Environment Variables
 

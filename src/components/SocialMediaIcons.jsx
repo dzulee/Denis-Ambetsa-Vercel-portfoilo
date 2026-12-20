@@ -23,7 +23,7 @@ const icons=[
     },
      {
         name: "E-Mail",
-        link: "mailto:dennisambesa63@gmail.com",
+        link: "mailto:dennisambetsa63@gmail.com",
         socialIcon: mailIcon 
     },
     {
