@@ -1,4 +1,4 @@
-.privacy-policy {
+.legal-document {
     max-width: 900px;
     margin: 0 auto;
     padding: 8rem 1.25rem 5rem;
@@ -6,13 +6,17 @@
     line-height: 1.75;
 }
 
-.privacy-policy-header {
+.legal-document-header {
     margin-bottom: 2.5rem;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid rgba(0, 206, 209, 0.35);
 }
 
-.privacy-policy-eyebrow {
+.legal-document .logo--legal {
+    margin-bottom: 1rem;
+}
+
+.legal-document-eyebrow {
     margin-bottom: 0.5rem;
     color: #00ced1;
     font-size: 0.75rem;
@@ -21,50 +25,50 @@
     text-transform: uppercase;
 }
 
-.privacy-policy h1,
-.privacy-policy h2 {
+.legal-document h1,
+.legal-document h2 {
     color: #fff;
 }
 
-.privacy-policy h1 {
+.legal-document h1 {
     margin-bottom: 1.25rem;
     font-size: clamp(2rem, 5vw, 3rem);
 }
 
-.privacy-policy h2 {
+.legal-document h2 {
     margin-bottom: 0.75rem;
     font-size: 1.35rem;
 }
 
-.privacy-policy section {
+.legal-document section {
     margin-bottom: 2rem;
 }
 
-.privacy-policy p,
-.privacy-policy li {
+.legal-document p,
+.legal-document li {
     color: #d0d0d0;
 }
 
-.privacy-policy li + li {
+.legal-document li + li {
     margin-top: 0.5rem;
 }
 
-.privacy-policy a {
+.legal-document a {
     color: #48dadd;
     overflow-wrap: anywhere;
 }
 
-.privacy-policy a:hover {
+.legal-document a:hover {
     color: #ffc107;
 }
 
-.privacy-policy address {
+.legal-document address {
     color: #d0d0d0;
     font-style: normal;
 }
 
 @media (max-width: 576px) {
-    .privacy-policy {
+    .legal-document {
         padding: 6.5rem 1rem 3.5rem;
     }
 }

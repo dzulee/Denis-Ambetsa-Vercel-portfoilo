@@ -34,6 +34,7 @@ Personal portfolio and professional services website for **Denis Ambetsa**, a fu
 | `/about` | About, mission, values, and professional background |
 | `/blog` | Published articles and insights |
 | `/privacy-policy` | Privacy, cookies, advertising, and data protection information |
+| `/terms-of-service` | Terms governing use of the website, content, and services |
 | `/learn-more/web-creation` | Website design and development services |
 | `/learn-more/it-support` | IT support and infrastructure services |
 | `/learn-more/data-analysis` | Data analysis and business intelligence services |

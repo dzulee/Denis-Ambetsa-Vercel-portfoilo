@@ -1,12 +1,14 @@
 import '../css/privacy-policy.css';
+import { Logo } from '../components/Logo';
 
 const siteUrl = 'https://ambetsatech.vercel.app/';
 
 export default function PrivacyPolicy() {
   return (
-    <main className="privacy-policy container">
-      <header className="privacy-policy-header">
-        <p className="privacy-policy-eyebrow">AmbetsaTech</p>
+    <main className="legal-document container">
+      <header className="legal-document-header">
+        <Logo className="logo--legal" />
+        <p className="legal-document-eyebrow">AmbetsaTech</p>
         <h1>Privacy Policy</h1>
         <p><strong>Effective Date:</strong> December 20, 2026</p>
         <p><strong>Website:</strong> <a href={siteUrl}>{siteUrl}</a></p>

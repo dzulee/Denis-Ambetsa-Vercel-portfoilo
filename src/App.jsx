@@ -8,6 +8,7 @@ import PowerBi from './components/PowerBiDashboards';
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -32,6 +33,10 @@ const pageMeta = {
   '/privacy-policy': {
     title: 'Privacy Policy | AmbetsaTech',
     description: 'Read how AmbetsaTech collects, uses, and protects personal information, including information related to cookies and advertising.'
+  },
+  '/terms-of-service': {
+    title: 'Terms of Service | AmbetsaTech',
+    description: 'Read the terms governing use of the AmbetsaTech website, its content, services, and third-party advertisements.'
   },
   '/projects': {
     title: 'Projects | Denis Ambetsa Portfolio',
@@ -224,6 +229,16 @@ function JsonLdSchema() {
       };
     }
 
+    if (pathname === '/terms-of-service') {
+      schema = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Terms of Service | AmbetsaTech',
+        url: `${siteUrl}/terms-of-service`,
+        description: 'Terms of service for the AmbetsaTech website.'
+      };
+    }
+
     if (pathname.startsWith('/learn-more/')) {
       const serviceMap = {
           '/learn-more/web-creation': {
@@ -345,6 +360,7 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
 

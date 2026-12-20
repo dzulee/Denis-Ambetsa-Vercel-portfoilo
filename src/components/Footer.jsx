@@ -41,6 +41,7 @@ export function Footer() {
                         &copy; {new Date().getFullYear()} Denis Ambetsa. All Rights Reserved.
                     </p>
                 <Link to="/privacy-policy" className="footer-privacy-link">Privacy Policy</Link>
+                <Link to="/terms-of-service" className="footer-privacy-link">Terms of Service</Link>
                 </div>
 
             </div>
