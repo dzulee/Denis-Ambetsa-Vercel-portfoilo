@@ -218,21 +218,21 @@ const ContactForm = () => {
             <div className='office-info text-center text-white col-lg-4 mb-4'>
               <div className='office-card text-white'>
                 <p className="contact-card-kicker">Find your way to us</p>
-                <h2>Office details</h2>
-                <div className='card-detail'>
-                  <h3>Address</h3>
-                  <p><i className="fa fa-map-marker-alt me-2"></i>Utawala - Githunguri</p>
-                  <p>PO BOX 2200-0100 Nairobi</p>
-                </div>
+                <h2>Contact details</h2>
                 <div className='card-detail d-flex flex-column gap-2 text-white'>
                   <h3>Email</h3>
                   <div>
-                    <a href="mailto:dennisambetsa63@gmail.com"><i className="fa fa-envelope-square me-2"></i> dennisambetsa63@gmail.com</a>
+                    <a href="mailto:dennisambetsa63@gmail.com" aria-label="Email dennisambetsa63@gmail.com"><i className="fa fa-envelope-square me-2"></i> dennisambetsa63@gmail.com</a>
                   </div>
                 </div>
                 <div className='card-detail text-white'>
                   <h3>Phone</h3>
-                  <div><a href="tel:+254799964580"><i className="fa fa-phone me-2"></i> +254 799 964 580</a></div>
+                  <div><a href="tel:+254799964580" aria-label="Call +254 799 964 580"><i className="fa fa-phone me-2"></i> +254 799 964 580</a></div>
+                </div>
+                <div className='card-detail'>
+                  <h3>Address</h3>
+                  <p><i className="fa fa-map-marker-alt me-2"></i>Utawala - Githunguri</p>
+                  <p>PO BOX 2200-0100 Nairobi</p>
                 </div>
               </div>
             </div>
