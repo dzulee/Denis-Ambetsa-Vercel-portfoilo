@@ -67,7 +67,7 @@ Personal portfolio and professional services website for **Denis Ambetsa**, a fu
 
 ### Requirements
 
-- Node.js 20.19 or newer in the 20.x line, or 22.12 or newer
+- Node.js 22.17 or newer in the 22.x line, or 24 or newer
 - npm 9 or newer
 
 ### Installation
@@ -104,7 +104,7 @@ Vite will print the local URL, normally `http://localhost:5173`.
 | `npm run lint` | Run ESLint across the project |
 | `npm run prerender` | Optionally prerender routes with Playwright locally |
 
-The production build prerenders each public route with Playwright so visitors and crawlers receive route-specific HTML and metadata without waiting for client-side JavaScript. The build installs Playwright Chromium automatically; if you need to rerun prerendering after a build, use `npm run prerender`.
+The production build prerenders each public route with Playwright so visitors and crawlers receive route-specific HTML and metadata without waiting for client-side JavaScript. Vercel uses a bundled serverless Chromium build so prerendering does not depend on operating-system browser libraries. For local prerendering on Windows or macOS, install Playwright Chromium once with `npx playwright install chromium`, then run `npm run prerender`.
 
 ## Environment Variables
 

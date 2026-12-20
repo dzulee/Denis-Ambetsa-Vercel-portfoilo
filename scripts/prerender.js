@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import net from 'node:net';
-import { chromium } from 'playwright';
+import serverlessChromium from '@sparticuz/chromium';
+import { chromium as playwrightChromium } from 'playwright';
 
 const projectRoot = path.resolve(process.cwd());
 const distDir = path.join(projectRoot, 'dist');
@@ -75,6 +76,22 @@ function waitForServer(url, serverProcess) {
   });
 }
 
+function installLocalBrowser() {
+  const browserPath = playwrightChromium.executablePath();
+  if (fs.existsSync(browserPath)) return;
+
+  const install = spawnSync(process.execPath, [
+    path.join(projectRoot, 'node_modules', 'playwright', 'cli.js'),
+    'install',
+    'chromium'
+  ], { stdio: 'inherit' });
+
+  if (install.error) throw install.error;
+  if (install.status !== 0) {
+    throw new Error(`Playwright Chromium installation failed with exit code ${install.status}`);
+  }
+}
+
 async function main() {
   const port = await getAvailablePort();
   const baseUrl = `http://127.0.0.1:${port}`;
@@ -103,7 +120,14 @@ async function main() {
   try {
     await waitForServer(baseUrl, previewProcess);
 
-    const browser = await chromium.launch({
+    const isLinux = process.platform === 'linux';
+    if (!isLinux) installLocalBrowser();
+
+    const browser = await playwrightChromium.launch(isLinux ? {
+      args: serverlessChromium.args,
+      executablePath: await serverlessChromium.executablePath(),
+      headless: true
+    } : {
       headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox']
     });
