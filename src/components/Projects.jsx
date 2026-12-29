@@ -67,6 +67,7 @@ export function Projects() {
                     content: [
                         { name: 'Bright Volt App', url: 'https://volt-elite-website.vercel.app/' },
                         { name: 'Food Ordering App', url: 'https://food-ordering-system-blush.vercel.app/' },
+                        { name: 'MEAL System', url: 'https://meal-data-system.vercel.app/' },
                         { name: 'Payment Integration', url: 'https://github.com/dzulee?tab=repositories' }
                     ] 
                 },
