@@ -133,8 +133,9 @@ async function main() {
     });
 
     try {
+      const page = await browser.newPage();
+
       for (const route of routes) {
-        const page = await browser.newPage();
         const canonicalUrl = canonicalRootRoutes.has(route) || route === '/'
           ? `${siteUrl}/`
           : `${siteUrl}${route}`;
@@ -189,8 +190,8 @@ async function main() {
         fs.mkdirSync(path.dirname(outputPath), { recursive: true });
         fs.writeFileSync(outputPath, html, 'utf8');
         console.log(`Prerendered ${route}`);
-        await page.close();
       }
+      await page.close();
     } finally {
       await browser.close();
     }
