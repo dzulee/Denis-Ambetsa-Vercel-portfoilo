@@ -27,6 +27,13 @@ const routes = [
   '/powerbi/sales-dashboard',
   '/powerbi/car-models-dashboard'
 ];
+const indexableRoutes = new Set([
+  '/services',
+  '/why-us',
+  '/learn-more/web-creation',
+  '/powerbi/sales-dashboard',
+  '/powerbi/car-models-dashboard'
+]);
 
 async function getAvailablePort() {
   const server = net.createServer();
@@ -111,9 +118,7 @@ async function main() {
   const prerenderedTitles = new Set();
   const canonicalRootRoutes = new Set([
     '/projects',
-    '/services',
     '/pricing',
-    '/why-us',
     '/contact'
   ]);
 
@@ -165,12 +170,27 @@ async function main() {
           throw new Error(`Prerendered route is missing page content or metadata: ${route}`);
         }
 
+        if (indexableRoutes.has(route) && pageState.robots !== 'index, follow') {
+          throw new Error(`Prerendered route must be indexable: ${route}`);
+        }
+
         if (prerenderedTitles.has(pageState.title)) {
           throw new Error(`Prerendered route has a duplicate page title: ${route}`);
         }
         prerenderedTitles.add(pageState.title);
 
         const html = await page.content();
+        if (route === '/') {
+          const requiredLinks = [
+            '/learn-more/web-creation',
+            '/powerbi/sales-dashboard',
+            '/powerbi/car-models-dashboard'
+          ];
+          const missingLink = requiredLinks.find((href) => !html.includes(`href="${href}"`));
+          if (missingLink) {
+            throw new Error(`Homepage is missing an internal crawl link to ${missingLink}`);
+          }
+        }
         const firstTextToken = pageState.text.match(/[A-Za-z0-9][A-Za-z0-9'-]{4,}/)?.[0];
         if (
           pageState.text.length < 50

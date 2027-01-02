@@ -46,9 +46,7 @@ const pageMeta = {
   },
   '/services': {
     title: 'Services | Web Development, Data Analysis & IT Support',
-    description: 'Explore web development, data analysis, IT support, and consultancy services by Denis Ambetsa.',
-    indexable: false,
-    canonicalPath: '/'
+    description: 'Explore web development, data analysis, IT support, and consultancy services by Denis Ambetsa.'
   },
   '/pricing': {
     title: 'Pricing | Digital Services by Denis Ambetsa',
@@ -58,9 +56,7 @@ const pageMeta = {
   },
   '/why-us': {
     title: 'Why Choose Ambetsa Tech | Denis Ambetsa',
-    description: 'Discover the strategy, clarity, and measurable results behind Ambetsa Tech solutions.',
-    indexable: false,
-    canonicalPath: '/'
+    description: 'Discover the strategy, clarity, and measurable results behind Ambetsa Tech solutions.'
   },
   '/contact': {
     title: 'Contact Denis Ambetsa | Ambetsa Tech',

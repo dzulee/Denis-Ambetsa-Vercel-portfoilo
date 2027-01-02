@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import '../css/featured-work.css';
 import { DashboardData } from '../data/dashboardData';
 
@@ -197,6 +198,13 @@ export function Projects() {
                         <div className="project-list-heading">
                             <p className="project-eyebrow">Explore the portfolio</p>
                             <h2>Drill down to see each project</h2>
+                            <p className="mb-0 d-flex flex-wrap gap-3" aria-label="Power BI dashboards">
+                                {DashboardData.map((dashboard) => (
+                                    <Link key={dashboard.id} to={dashboard.path} className="project-link">
+                                        {dashboard.name}
+                                    </Link>
+                                ))}
+                            </p>
                         </div>
 
                         <div className="row g-4">

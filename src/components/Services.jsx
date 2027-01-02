@@ -1,16 +1,9 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.css';
 import '../css/service.css';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export function Services() {
-    const navigate = useNavigate();
-
-    // Correct way to handle navigation with parameters
-    const handleLearnMore = (serviceId) => {
-        navigate(`/learn-more/${serviceId}`);
-    };
-
     // Data array to keep code DRY (Don't Repeat Yourself)
     const serviceList = [
         {
@@ -70,12 +63,9 @@ export function Services() {
                                             Book This Service
                                         </Link>
                                         
-                                        <button 
-                                            onClick={() => handleLearnMore(service.id)} 
-                                            className="service-learn-more"
-                                        >
+                                        <Link to={`/learn-more/${service.id}`} className="service-learn-more">
                                             Learn More <span aria-hidden="true">-&gt;</span>
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
